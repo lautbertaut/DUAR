@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Love</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec;
+            overflow: hidden;
+            flex-direction: column;
+        }
+        .love-button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+        .love-button:hover {
+            transform: scale(1.1);
+        }
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            animation: floatUp 1.5s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+        .explosion-heart {
+            position: fixed;
+            color: #ff4081;
+            font-size: 20px;
+            animation: explode 1.5s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { 
+                transform: translate(var(--x), var(--y)) scale(2); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="love-button" onclick="createHearts(event)">klik aku yang banyak!</button>
+
+    <script>
+        let clickCount = 0;
+
+        function createHearts(event) {
+            clickCount++;
+            let button = event.target;
+            let rect = button.getBoundingClientRect();
+            let numberOfHearts = Math.floor(Math.random() * 5) + 3;
+
+            for (let i = 0; i < numberOfHearts; i++) {
+                let heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("heart");
+                heart.style.left = `${Math.random() * rect.width - rect.width / 2}px`;
+                heart.style.top = `${Math.random() * -30}px`;
+                heart.style.transform = `scale(${Math.random() * 0.7 + 0.5})`;
+                heart.style.animationDelay = `${Math.random() * 0.3}s`;
+                button.appendChild(heart);
+                setTimeout(() => heart.remove(), 1500);
+            }
+
+            // Saat klik ke-10: ledakan cinta!
+            if (clickCount % 10 === 0) {
+                for (let i = 0; i < 80; i++) {
+                    let explosionHeart = document.createElement("div");
+                    explosionHeart.innerHTML = "💖";
+                    explosionHeart.classList.add("explosion-heart");
+                    explosionHeart.style.left = `${window.innerWidth / 2}px`;
+                    explosionHeart.style.top = `${window.innerHeight / 2}px`;
+                    explosionHeart.style.setProperty('--x', `${(Math.random() - 0.5) * 800}px`);
+                    explosionHeart.style.setProperty('--y', `${(Math.random() - 0.5) * 600}px`);
+                    explosionHeart.style.fontSize = `${Math.random() * 30 + 10}px`;
+                    document.body.appendChild(explosionHeart);
+                    setTimeout(() => explosionHeart.remove(), 1500);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
